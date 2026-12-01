@@ -123,7 +123,7 @@ The Security category, also called the **Common Criteria**, is the mandatory cor
   <div class="tm-cc"><span class="tm-cc-code">CC4</span><span class="tm-cc-name">Monitoring activities</span><p class="tm-cc-text">Vanta tests the controls against the infrastructure continuously and flags any drift for remediation.</p><a href="/compliance/Policies/operations-security/">Operations security →</a></div>
   <div class="tm-cc"><span class="tm-cc-code">CC5</span><span class="tm-cc-name">Control activities</span><p class="tm-cc-text">Policies turned into enforced technical controls: permission checks in the API, infrastructure as code, automated checks on every change.</p><a href="/compliance/Policies/information-security-aup/">Information security policy →</a></div>
   <div class="tm-cc"><span class="tm-cc-code">CC6</span><span class="tm-cc-name">Logical and physical access</span><p class="tm-cc-text">SSO and a VPN for staff, two-factor authentication on GitHub and for platform administrators, role-based access for customers, encryption at rest and in transit.</p><a href="/compliance/Policies/access-control/">Access control →</a></div>
-  <div class="tm-cc"><span class="tm-cc-code">CC7</span><span class="tm-cc-name">System operations</span><p class="tm-cc-text">Audit trails, threat detection, alerting, and an incident response plan tested at least once a year.</p><a href="/compliance/Policies/incident-response/">Incident response →</a></div>
+  <div class="tm-cc"><span class="tm-cc-code">CC7</span><span class="tm-cc-name">System operations</span><p class="tm-cc-text">Audit trails, threat detection, alerting, and a documented incident response plan.</p><a href="/compliance/Policies/incident-response/">Incident response →</a></div>
   <div class="tm-cc"><span class="tm-cc-code">CC8</span><span class="tm-cc-name">Change management</span><p class="tm-cc-text">Every change through a pull request with automated tests and security checks, promoted from development to staging to production.</p><a href="/compliance/Policies/secure-development/">Secure development →</a></div>
   <div class="tm-cc"><span class="tm-cc-code">CC9</span><span class="tm-cc-name">Risk mitigation</span><p class="tm-cc-text">Vendor due diligence, plus business continuity and disaster recovery plans.</p><a href="/compliance/Policies/third-party-management/">Third-party management →</a></div>
 </div>
@@ -208,8 +208,6 @@ When something does happen, the [Incident Response Plan](/compliance/Policies/in
 </ol>
 </div>
 
-The plan is tested at least once a year.
-
 ## Vulnerability management
 
 Findings from scans, monitoring and penetration tests are fixed within these deadlines, set in the [Operations Security Policy](/compliance/Policies/operations-security/):
@@ -237,7 +235,6 @@ The [Business Continuity and Disaster Recovery Plan](/compliance/Policies/busine
 | **Database backups** | Automated, kept 7 days, with point-in-time recovery and a final snapshot before any deletion |
 | **Availability** | A database replica in a second availability zone, and deletion protection |
 | **Stateful hosts** | Daily volume snapshots |
-| **Testing** | Restores are tested at least once a year |
 
 ## Compliance timeline
 

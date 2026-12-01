@@ -9,7 +9,7 @@ weight: 40
 
 These are the commitments Teramot makes to its customers regarding the security and confidentiality of the Teramot Data Engineering Platform, together with the requirements we set for ourselves to meet them. They supplement the [Terms of Service](/es/compliance/Transparency/terms-of-service/) and the [Privacy Policy](/es/compliance/transparency/privacy-policy/), and they are the objectives against which our controls are examined in our SOC 2 report.
 
-**Effective date:** 13 August 2026 · **Applies to:** the Teramot Data Engineering Platform, hosted in AWS `us-east-1`.
+**Effective date:** 13 August 2026 · **Last revised:** 1 December 2026 · **Applies to:** the Teramot Data Engineering Platform, hosted in AWS `us-east-1`.
 
 ---
 
@@ -21,27 +21,27 @@ Every project is assigned a unique use case identifier that segments its resourc
 
 ### S2 · Your data is encrypted at rest and in transit
 
-**At rest:** AES-256 across our production database clusters, object storage, key-value stores, block volumes and infrastructure state. Credentials you provide for your source systems are additionally encrypted with AES-256-GCM at the field level, decrypted only at the moment of use, never written to logs, and never propagated to other services.
+**At rest:** AES-256 across our production database clusters, object storage, key-value stores, block volumes and infrastructure state. Credentials you provide for your source systems saved since November 2026 are additionally sealed field by field with AES-256-GCM under a versioned key ring; credentials saved before then are protected by the database's storage encryption until they are re-sealed. Credentials are decrypted only at the moment of use, never written to logs, and shared only with the ingestion service that connects to your source, which stores them encrypted under its own key ring.
 
-**In transit:** TLS 1.2 minimum, TLS 1.3 supported, on all public endpoints, with HTTP redirected to HTTPS. Internal service-to-service traffic uses mutual TLS. Administrative access runs over a dedicated VPN.
+**In transit:** TLS 1.2 minimum, TLS 1.3 supported, on all public endpoints, with HTTP redirected to HTTPS. The message bus between services requires TLS, and private-connection traffic uses mutual TLS: the network gateway's calls to the control plane and extractor sessions through the connection proxy. Administrative access runs over a dedicated VPN.
 
 ### S3 · Access to your data is restricted and reviewed
 
-Access to production is granted on a least-privilege basis through federated single sign-on with multi-factor authentication enforced at the identity provider. Our personnel hold no standing database passwords. All administrative access requires the VPN. **Access rights are reviewed at least quarterly**, and changes are tracked to completion. Personnel access is revoked within three business days of termination.
+Access to production is granted on a least-privilege basis through federated single sign-on, with sessions of at most four hours. Two-factor authentication is required for every member of our source-code organization and for platform administrators. Our personnel hold no standing database passwords. All administrative access requires the VPN. **Access rights are reviewed at least quarterly**, and changes are tracked to completion. Personnel access is revoked within three business days of termination.
 
 Teramot personnel do not access customer business data in the ordinary course of operating the platform. Where access is technically necessary to operate or support the service, it is limited to authorized administrators and recorded in our audit logs.
 
 ### S4 · Unauthorized and anomalous activity is detected
 
-Continuous threat detection across our cloud control plane, DNS, network flow, object storage and runtime layers, with findings routed to our security on-call. Every cloud API call is recorded in an immutable audit trail with log file validation enabled. Network flow logs are retained 365 days. Application write actions are recorded with actor, endpoint and timestamp. Automated alarms cover error rates, latency, host health and database resource thresholds.
+Continuous threat detection across our cloud control plane, DNS, network flow, object storage and runtime layers, with findings routed to our security on-call. Every management API call in every cloud account and region is recorded in an organization-wide audit trail with log file integrity validation, retained 365 days. Network flow logs are retained 365 days. Application write actions are recorded with actor, endpoint and timestamp. Automated alarms cover error rates, latency, host health and database resource thresholds.
 
 ### S5 · Vulnerabilities are identified and remediated
 
-Vulnerability scanning runs at least quarterly across external-facing systems. Dependency and code scanning run continuously on every repository. **An independent penetration test is performed at least annually**, and findings are tracked to closure on our security board with critical and high severity prioritized.
+Vulnerability scanning runs at least quarterly across external-facing systems. Dependency vulnerability alerts are enabled on every repository, and every change to the core application runs security linters and a secret scan. **An independent penetration test is performed at least annually**, and findings are tracked to closure on our security board with critical and high severity prioritized.
 
 ### S6 · Changes are authorized, tested and traceable
 
-All infrastructure is defined as code. Every application change requires peer review before merge. Deployments run through federated CI with no static credentials, and promote through development and staging before production.
+All infrastructure is defined as code. Every application change merges through a pull request that must pass automated tests, a secret scan and a required automated code review. Deployments run through federated CI with no static credentials, and promote through development and staging before production.
 
 ### S7 · Security incidents are contained, investigated and communicated
 

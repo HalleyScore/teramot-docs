@@ -40,7 +40,7 @@ Read queries are not recorded in this log.
 | Area | Control |
 |---|---|
 | **Network** | Processing services and databases run in private subnets, with no direct access from the Internet. Only the load balancers and the CDN receive public traffic. |
-| **Encryption in transit** | TLS 1.2 at a minimum and TLS 1.3 available on public endpoints; HTTP is redirected to HTTPS. Mutual TLS between internal services. |
+| **Encryption in transit** | TLS 1.2 at a minimum and TLS 1.3 available on public endpoints; HTTP is redirected to HTTPS. The message bus between services requires TLS; private-connection traffic (the network gateway and the connection proxy) uses mutual TLS. |
 | **Encryption at rest** | AES-256 in object storage, databases, and volumes. |
 | **Source credentials** | Stored encrypted at rest, used only at connection time, not written to logs, and never returned by the API. |
 | **Web application** | Strict Content Security Policy (CSP), HSTS, and protection against being embedded in other sites. |

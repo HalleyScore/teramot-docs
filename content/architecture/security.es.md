@@ -39,7 +39,7 @@ Las consultas de lectura no se registran en este log.
 | Área | Control |
 |---|---|
 | **Red** | Los servicios de procesamiento y las bases de datos corren en subredes privadas, sin acceso directo desde Internet. Solo los balanceadores y la CDN reciben tráfico público. |
-| **Cifrado en tránsito** | TLS 1.2 como mínimo y TLS 1.3 disponible en los endpoints públicos; HTTP se redirige a HTTPS. TLS mutuo entre servicios internos. |
+| **Cifrado en tránsito** | TLS 1.2 como mínimo y TLS 1.3 disponible en los endpoints públicos; HTTP se redirige a HTTPS. El bus de mensajes entre servicios exige TLS; el tráfico de las conexiones privadas (el gateway de red y el proxy de conexión) usa TLS mutuo. |
 | **Cifrado en reposo** | AES-256 en almacenamiento de objetos, bases de datos y volúmenes. |
 | **Credenciales de origen** | Se guardan cifradas en reposo, se usan solo al momento de conectar, no se escriben en logs y la API nunca las devuelve. |
 | **Aplicación web** | Política de seguridad de contenido (CSP) estricta, HSTS y protección contra embebido en otros sitios. |

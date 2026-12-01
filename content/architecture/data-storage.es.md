@@ -47,6 +47,6 @@ Un proyecto puede leer tablas de otro proyecto únicamente mediante un **data sh
 ## Cifrado
 
 - **En reposo**: el almacenamiento de objetos y las bases de datos se cifran con AES-256.
-- **En tránsito**: TLS 1.2 como mínimo en todos los endpoints públicos, con TLS 1.3 disponible. Las comunicaciones internas entre servicios del plano de control usan TLS mutuo.
+- **En tránsito**: TLS 1.2 como mínimo en todos los endpoints públicos, con TLS 1.3 disponible. El bus de mensajes entre servicios exige TLS, y el tráfico de las conexiones privadas (el gateway de red y el proxy de conexión) usa TLS mutuo.
 
 Ver [Seguridad y control de acceso](/es/architecture/security/) para más detalle.

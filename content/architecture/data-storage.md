@@ -47,6 +47,6 @@ A project can read tables from another project only through an explicit **data s
 ## Encryption
 
 - **At rest**: object storage and databases are encrypted with AES-256.
-- **In transit**: TLS 1.2 at a minimum on all public endpoints, with TLS 1.3 available. Internal communications between control plane services use mutual TLS.
+- **In transit**: TLS 1.2 at a minimum on all public endpoints, with TLS 1.3 available. The message bus between services requires TLS, and private-connection traffic (the network gateway and the connection proxy) uses mutual TLS.
 
 See [Security and access control](/architecture/security/) for more detail.

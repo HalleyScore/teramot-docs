@@ -6,7 +6,7 @@ weight: 40
 
 These are the commitments Teramot makes to its customers regarding the security and confidentiality of the Teramot Data Engineering Platform, together with the requirements we set for ourselves to meet them. They supplement the [Terms of Service](/compliance/Transparency/terms-of-service/) and the [Privacy Policy](/compliance/transparency/privacy-policy/), and they are the objectives against which our controls are examined in our SOC 2 report.
 
-**Effective date:** 13 August 2026 · **Last revised:** 1 December 2026 · **Applies to:** the Teramot Data Engineering Platform, hosted in AWS `us-east-1`.
+**Effective date:** 13 August 2026 · **Last revised:** 29 December 2026 · **Applies to:** the Teramot Data Engineering Platform, hosted in AWS `us-east-1`.
 
 ---
 
@@ -39,10 +39,6 @@ Vulnerability scanning runs at least quarterly across external-facing systems. D
 ### S6 · Changes are authorized, tested and traceable
 
 All infrastructure is defined as code. Every application change merges through a pull request that must pass automated tests, a secret scan and a required automated code review. Deployments run through federated CI with no static credentials, and promote through development and staging before production.
-
-### S7 · Security incidents are contained, investigated and communicated
-
-We maintain a documented incident response plan, tested at least annually. Where an incident affects your data, **we notify you within 72 hours of confirmed identification**, and provide a written post-incident report including root cause and corrective action.
 
 ---
 

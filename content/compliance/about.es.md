@@ -203,7 +203,7 @@ Cuando algo pasa, el [Plan de Respuesta a Incidentes](/es/compliance/Policies/in
   <li><span class="tm-flow-title">Detectar</span><span class="tm-flow-text">Alertas del monitoreo de arriba, o un reporte a security<wbr>@teramot.com.</span></li>
   <li><span class="tm-flow-title">Clasificar</span><span class="tm-flow-text">Cada incidente recibe una severidad de P0 a P3, que fija su urgencia.</span></li>
   <li><span class="tm-flow-title">Contener y corregir</span><span class="tm-flow-text">Ciberseguridad y DevOps aíslan la causa y la corrigen.</span></li>
-  <li><span class="tm-flow-title">Notificar</span><span class="tm-flow-text">Los clientes afectados reciben aviso dentro de las 72 horas de confirmado.</span></li>
+  <li><span class="tm-flow-title">Notificar</span><span class="tm-flow-text">Los clientes afectados reciben aviso sin demora indebida.</span></li>
   <li><span class="tm-flow-title">Aprender</span><span class="tm-flow-text">Un informe escrito posterior al incidente. El análisis de causa raíz se comparte bajo NDA.</span></li>
 </ol>
 </div>

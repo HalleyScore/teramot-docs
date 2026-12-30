@@ -203,7 +203,7 @@ When something does happen, the [Incident Response Plan](/compliance/Policies/in
   <li><span class="tm-flow-title">Detect</span><span class="tm-flow-text">Alerts from the monitoring above, or a report to security<wbr>@teramot.com.</span></li>
   <li><span class="tm-flow-title">Triage</span><span class="tm-flow-text">Each incident gets a severity from P0 to P3, which sets its urgency.</span></li>
   <li><span class="tm-flow-title">Contain and fix</span><span class="tm-flow-text">Cybersecurity and DevOps isolate the cause and remediate it.</span></li>
-  <li><span class="tm-flow-title">Notify</span><span class="tm-flow-text">Affected customers hear from us within 72 hours of confirmation.</span></li>
+  <li><span class="tm-flow-title">Notify</span><span class="tm-flow-text">Affected customers hear from us without undue delay.</span></li>
   <li><span class="tm-flow-title">Learn</span><span class="tm-flow-text">A written post-incident report. The root-cause analysis is shared under NDA.</span></li>
 </ol>
 </div>

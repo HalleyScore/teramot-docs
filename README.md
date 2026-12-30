@@ -58,9 +58,9 @@ the sync keeps each old `/api/...` URL, in both languages, redirecting to its pa
 CI publishes aleph's latest `vX.Y.Z` tag, which is what prd runs. aleph's Build &
 Deploy dispatches `hugo.yml` with the tag after each prd rollout, and a manual run
 (Actions → Run workflow) takes any ref in `aleph_ref`. aleph is private, so CI reads
-it with the `ALEPH_READ_TOKEN` secret (a fine-grained token with Contents: Read-only
-on teramot-aleph); without it the build fails rather than publish a site with no
-product docs.
+it with the `ALEPH_DEPLOY_KEY` secret, the private half of a read-only deploy key on
+teramot-aleph, which belongs to no person and does not expire; without it the build
+fails rather than publish a site with no product docs.
 
 ### Prerequisites
 
